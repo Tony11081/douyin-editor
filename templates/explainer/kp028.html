@@ -1,0 +1,119 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- KP.028 · 退款怎么操作：Shop Manager › Orders › 三个点 › Refund › 选原因 › 全额或填金额 › Review refund › Submit；后台退款→交易费和支付手续费自动退回付款账户；同时取消订单才退上架费；Etsy Payments 付款后 180 天内能退（UPI 60 天）；退款先从付款账户扣、不够扣绑定信用卡；站外退款（如 PayPal）Etsy 退不了卖家费用（53 收据拆账）。依据：help.etsy.com 360002089188 How to Issue a Full or Partial Refund For an Order -->
+<link rel="stylesheet" href="kit.css">
+<style>
+#rc{position:absolute;left:190px;top:345px;width:700px;background:#FBFAF6;color:#1a1a1a;border-radius:6px 6px 0 0;box-shadow:0 50px 100px rgba(0,0,0,.55),0 8px 24px rgba(0,0,0,.35);font-family:'DejaVu Sans Mono','Noto Sans CJK SC',monospace;transform-origin:50% 0}
+#rc .in{padding:36px 38px 24px}
+#rc .hd{text-align:center;font-family:'Inter Display';font-weight:800;font-size:40px;letter-spacing:6px}
+#rc .sm{text-align:center;font-size:20px;color:#8a857b;margin-top:8px;letter-spacing:2px}
+.ln{display:flex;justify-content:space-between;align-items:baseline;font-size:27px;line-height:1;padding:11px 0;font-weight:500}
+.ln .k{font-family:'Noto Sans CJK SC';font-weight:500}
+.ln .k small{font-family:'DejaVu Sans Mono';font-size:19px;color:#8a857b;margin-left:8px}
+.ln .k.en{font-family:'DejaVu Sans Mono';font-size:24px}
+.ln.m{color:#C2410C}
+.ln.big{font-size:34px;font-weight:700;padding-top:15px}
+.ln.big .k{font-weight:700}
+.hl{background:linear-gradient(transparent 55%,rgba(255,181,71,.75) 55%);background-size:0% 100%;background-repeat:no-repeat}
+.dash{border-top:2px dashed #cfc9bd;margin:8px 0}
+#rc .zz{height:22px;background:linear-gradient(-45deg,transparent 11px,#FBFAF6 0) 0 0/22px 22px repeat-x,linear-gradient(45deg,transparent 11px,#FBFAF6 0) 0 0/22px 22px repeat-x;transform:translateY(21px)}
+#stamp{position:absolute;left:670px;top:1110px;width:280px;height:280px;border-radius:50%;border:10px solid #E8562A;color:#E8562A;display:flex;flex-direction:column;align-items:center;justify-content:center;transform-origin:50% 50%}
+#stamp b{font-family:'Noto Sans CJK SC';font-size:84px;font-weight:900;line-height:1;margin:8px 0}
+#stamp span{font-family:'Noto Sans CJK SC';font-size:28px;font-weight:700;letter-spacing:3px}
+#tape{position:absolute;left:-200px;top:560px;width:1480px;height:150px;background:#FFB547;color:#1b1206;transform:rotate(-8deg);display:flex;align-items:center;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+#tape div{white-space:nowrap;font-family:'Noto Sans CJK SC';font-size:64px;font-weight:900;letter-spacing:2px}
+#qt{position:absolute;left:70px;top:1170px;width:560px;padding:18px 22px;border-left:6px solid #FFB547;background:rgba(10,10,10,.55);color:#f3efe6;font-family:Inter,'Noto Sans CJK SC';font-size:28px;line-height:1.35}
+#qt small{display:block;font-size:19px;opacity:.7;margin-top:8px;letter-spacing:1px}
+.note{font-size:50px;font-weight:900;line-height:1.25}
+</style></head>
+<body style="--ph1:#2f3a3d;--ph2:#0e1213">
+<div id="ph"><div>（实拍素材层）</div></div>
+<div id="grade"></div>
+<div id="tag"><i id="dot"></i>ETSY 知识点 · 退款</div>
+<div id="brand"><span data-ep="brand"></span><span class="url" data-ep="url"></span></div>
+<div id="world">
+  <div class="abs zh sh hk" id="h1" style="left:76px;top:640px" data-split>退款退错地方，</div>
+  <div class="abs zh sh hk2" id="h2" style="left:76px;top:760px" data-split>手续费<span class="amb">要不回来</span></div>
+
+  <div id="rc"><div class="in">
+    <div class="hd">ETSY</div><div class="sm">REFUND · 退款单</div>
+    <div class="dash" style="margin-top:18px"></div>
+    <div class="ln" id="l0"><span class="k">后台 <span style="font-family:'DejaVu Sans Mono';font-size:23px">Orders › ··· › Refund</span></span><span class="zh">全额/部分</span></div>
+    <div class="ln m big" id="l1"><span class="k hl" id="hl1">交易费</span><span class="zh">自动退回</span></div>
+    <div class="ln" id="l2"><span class="k">支付手续费</span><span class="zh">自动退回</span></div>
+    <div class="dash"></div>
+    <div class="ln big" id="l3"><span class="k hl" id="hl3">上架费</span><span class="zh">取消订单才退</span></div>
+    <div class="dash"></div>
+    <div class="ln m big" id="l4"><span class="k hl" id="hl4">退款期限</span><span class="zh">付款后 180 天</span></div>
+    <div class="ln" id="l5"><span class="k">超过 180 天</span><span class="zh">后台退不了</span></div>
+    <div class="dash"></div>
+    <div class="ln" id="l6"><span class="k">先扣</span><span class="k en">Payment account</span></div>
+    <div class="ln big" id="l7"><span class="k hl" id="hl7">余额不够</span><span class="zh">扣绑定信用卡</span></div>
+  </div><div class="zz"></div></div>
+  <svg class="abs" id="ann" style="left:0;top:0;overflow:visible" width="1080" height="1920"><path id="annp" d="" fill="none" stroke="#FFB547" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="abs zh sh amb note" id="annt" style="left:40px;top:820px">取消才退</div>
+  <div class="abs zh sh amb note" id="annt2" style="left:40px;top:1190px">不够扣卡</div>
+  <div id="qt">“After 180 days have passed, you can't refund an order through Etsy Payments.”<small>Etsy 帮助中心 · How to Issue a Full or Partial Refund For an Order</small></div>
+  <div id="stamp"><span>后台退款</span><b>退费</b><span>交易费·手续费</span></div>
+
+  <div id="tape"><div id="tapet"></div></div>
+  <div class="abs zh sh" id="w2" style="left:80px;top:860px;font-size:58px;font-weight:600;line-height:1.45">退钱只走<br><span class="amb" style="font-weight:900;font-size:76px">后台退款</span></div>
+  <div class="abs zh sh" id="w3" style="left:80px;top:1090px;font-size:58px;font-weight:600;line-height:1.45">绕开后台用 PayPal 退，<br><span class="amb" style="font-weight:800">费用退不回来</span></div>
+
+  <div class="abs zh sh" id="t1" style="left:0;width:1080px;text-align:center;top:690px;font-size:92px;font-weight:900;letter-spacing:-2px" data-split>退款不白亏，</div>
+  <div class="abs zh sh" id="t2" style="left:0;width:1080px;text-align:center;top:815px;font-size:92px;font-weight:900;letter-spacing:-2px" data-split><span class="amb">只在后台退。</span></div>
+  <div class="abs zh" id="end" style="text-shadow:0 2px 10px rgba(0,0,0,.85);left:0;width:1080px;text-align:center;top:1000px;font-size:30px;font-weight:500;letter-spacing:3px;opacity:.9">每天一个 Etsy 知识点<br><span style="font-family:Inter,'Noto Sans CJK SC';font-size:22px;letter-spacing:1px;opacity:.6">店铺诊断 · <span data-ep="url"></span></span></div>
+  <div class="abs zh" id="fol" style="left:420px;top:1110px;width:240px;height:90px;border-radius:50px;background:#FFB547;color:#1b1206;font-size:40px;font-weight:700;display:flex;align-items:center;justify-content:center">关注</div>
+</div>
+<div id="grain"></div>
+<div id="sub"><span id="subt"></span></div>
+<div id="flash"></div>
+<script src="../cinema/core.js"></script>
+<script src="kit.js"></script>
+<script>
+window.EP=window.EP||{brand:'Etsy-Tony',url:'openaigrowth.com'};
+// 时间轴直接按配音写（vo/kp028.json，anchors 恒等）；S = 每句配音开始秒数，DUR_ = 总时长
+const S=[0.3,2.577,6.521,9.231,12.842,17.782,23.315];const DUR_=28.639;
+window.TL=window.TL||{dur:DUR_,cuts:[],subs:[]};
+window.IDS=['h1','h2','rc','ann','annt','annt2','qt','stamp','tape','w2','w3','t1','t2','end','fol'];
+const LN=[['l0',S[1]+.3],['l1',S[1]+1.4],['l2',S[1]+2.4],['l3',S[2]+.3],['l4',S[3]+.3],['l5',S[3]+1.8],['l6',S[4]+.3],['l7',S[4]+2.2]];
+let GEO=null;
+function geo(){const rc=$('rc');const hdB=$('l0').offsetTop-4;const b=LN.map(([l])=>$(l).offsetTop+$(l).offsetHeight+16);return {hdB,b,H:rc.offsetHeight+22};}
+window.SEG=function(t){
+  hook('h1','h2',t,0,S[1]+.15);
+  const R0=S[1]-.15,R1=S[5]-.05;
+  if(vis(t,R0,R1)){show('rc','ann','annt','annt2','qt','stamp');const lt=t-R0;GEO=geo();
+    let px=GEO.hdB,prev=GEO.hdB;
+    LN.forEach(([l,at],i)=>{const k=P(t,at,.3);$(l).style.opacity=k>0?1:0;$(l).style.transform=`translateY(${L(-10,0,E.oc(k))}px)`;
+      const kr=E.io(P(t,at-.12,.4));px+=kr*(GEO.b[i]-prev);prev=GEO.b[i];});
+    px+=E.io(P(t,S[4]+2.6,.4))*(GEO.H-prev);
+    $('rc').style.clipPath=`inset(0 0 ${Math.max(0,GEO.H-px)}px 0)`;
+    const printing=LN.some(([_,at])=>t>at-.1&&t<at+.35);const jit=printing?Math.sin(t*60)*1.2:0;
+    const ke=E.oq(P(lt,0,.8));
+    const push=E.io(P(t,S[4],1.0));const z=L(1,1.06,push);
+    T('rc',{y:L(-480,0,ke)+jit,x:L(0,-20,push),rx:L(30,8,ke),r:L(-7,-2.5,ke)+1.1*Math.sin(t*.6),s:z,op:E.oc(P(lt,0,.35))});
+    $('hl1').style.backgroundSize=`${100*E.io(P(t,S[1]+1.7,.5))}% 100%`;$('hl3').style.backgroundSize=`${100*E.io(P(t,S[2]+.7,.5))}% 100%`;
+    $('hl4').style.backgroundSize=`${100*E.io(P(t,S[3]+.7,.5))}% 100%`;$('hl7').style.backgroundSize=`${100*E.io(P(t,S[4]+2.5,.6))}% 100%`;
+    // 批注 1：取消才退 指向「上架费」；批注 2：不够扣卡 指向「余额不够」
+    const p=$('annp');let d='',ka=0,off=1;
+    const r1=$('l3').getBoundingClientRect(),r5=$('l7').getBoundingClientRect();
+    if(t<S[4]){const y=r1.top+r1.height/2;d=`M150 812 C 120 ${y+90}, 130 ${y+30}, ${r1.left-10} ${y} M${r1.left-10} ${y} L${r1.left-50} ${y-4} M${r1.left-10} ${y} L${r1.left-28} ${y+34}`;
+      ka=P(t,S[2]+.8,.6);off=1-E.io(P(t,S[3]-.1,.4));T('annt',{x:L(-40,0,E.oq(P(t,S[2]+1.0,.5))),op:E.oc(P(t,S[2]+1.0,.5))*off});$('annt2').style.opacity=0;}
+    else{const y=r5.top+r5.height/2;d=`M150 1182 C 120 ${y+120}, 130 ${y+40}, ${r5.left-10} ${y} M${r5.left-10} ${y} L${r5.left-50} ${y-4} M${r5.left-10} ${y} L${r5.left-28} ${y+34}`;
+      ka=P(t,S[4]+2.6,.6);off=1-E.io(P(t,S[5]-.6,.4));T('annt2',{x:L(-40,0,E.oq(P(t,S[4]+2.8,.4))),op:E.oc(P(t,S[4]+2.8,.4))*off});$('annt').style.opacity=0;}
+    if(p.getAttribute('d')!==d)p.setAttribute('d',d);drawPath('annp',E.io(ka));$('ann').style.opacity=ka>0?off:0;
+    // 原文引句：第 4 句「180 天」时出现，第 5 句开头收起
+    const kq=P(t,S[3]+.5,.5);T('qt',{x:L(-30,0,E.oq(kq)),op:E.oc(kq)*(1-E.io(P(t,S[4]+1.4,.4)))});
+    const st=S[4]+3.2;const ks=P(t,st,.28);const land=E.oc(ks);T('stamp',{s:L(2.4,1,land)*(ks>=1?1+.04*Math.exp(-(t-st-.28)*8)*Math.sin((t-st-.28)*30):1),r:L(-30,-12,land),op:ks>0?L(0,.94,Math.min(1,ks*2)):0});
+    fadeAway(['rc','stamp'],t,S[5]-.55,.45);}
+  const W0=S[5]-.1,W1=S[6]+.1;
+  if(vis(t,W0,W1)){show('tape','w2','w3');const lt=t-W0;const k=E.oq(P(lt,0,.7));
+    $('tape').style.transform=`rotate(-8deg) translateX(${L(-1500,0,k)}px)`;$('tapet').style.transform=`translateX(${-((lt*120)%TW)}px)`;
+    fadeIn('w2',lt,1.0,.6,16,10);fadeIn('w3',lt,3.2,.6,16,10);fadeAway(['tape','w2','w3'],lt,(W1-W0)-.45,.4);}
+  if(vis(t,S[6],DUR_+.1)){show('t1','t2','end','fol');const lt=t-S[6];chars('t1',lt,.15,.05,.6,30,22);chars('t2',lt,.55,.07,.6,30,22);
+    fadeIn('end',lt,2.2,.6,10,6);const kf=P(lt,2.5,.5);T('fol',{s:L(.7,1,E.ob(kf)),op:E.oc(kf)});}
+};
+(function(){const u='我们的看法 · OUR TAKE · ';$('tapet').innerHTML=('<span>'+u+'</span>').repeat(6);window.TW=$('tapet').firstChild.getBoundingClientRect().width;})();
+kitBoot();
+</script>
+</body></html>
