@@ -87,10 +87,10 @@ body{font-family:var(--sans);color:#fff;-webkit-font-smoothing:antialiased;posit
 </style></head>
 <body>
 <div id="bug" class="ab"><i class="dot" id="live"></i>ETSY-TONY<small>BUSINESS</small></div>
-<div id="url" class="ab">openaigrowth.com</div>
+<div id="url" class="ab"></div>
 <div id="head" class="ab"><span class="tg" id="hg"></span><h2 id="hh"></h2></div>
 <div id="sec" class="ab"><div id="secin"><span class="no" id="sno"></span><span id="stt"></span><span class="lat" id="slt"></span></div><i class="bar" id="sbar"></i></div>
-<div id="lt" class="ab"><div class="a"><b>专访</b><span id="ltn"></span></div><div class="bb" id="ltt"></div></div>
+<div id="lt" class="ab"><div class="a"><b id="ltl">专访</b><span id="ltn"></span></div><div class="bb" id="ltt"></div></div>
 <div id="cards"></div>
 <div id="cap" class="ab"></div>
 <div id="band" class="ab"><div class="o" id="bo"></div><div class="n grid" id="bn"><div class="num" id="bnum"></div><div class="tt" id="btt"></div><div class="lt" id="blt"></div></div></div>
@@ -113,7 +113,9 @@ const esc=s=>s.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
 // 开场卡 / 顶栏 / 名字条
 $('otag').textContent=C.open.tag;$('oh').innerHTML=C.open.h1;$('osub').textContent=C.open.sub;$('ofoot').textContent=C.open.foot;
 $('hg').textContent=C.head.tag;$('hh').innerHTML=C.head.text;
-$('ltn').innerHTML=C.name.t1;$('ltt').textContent=C.name.t2;
+$('ltn').innerHTML=C.name.t1;
+if(C.name.lab)$('ltl').textContent=C.name.lab;
+if(C.url)$('url').textContent=C.url;else $('url').style.display='none';  // 网址可选：被平台判引流时留空$('ltt').textContent=C.name.t2;
 
 // 名词卡
 C.cards.forEach((c,i)=>{const d=document.createElement('div');d.className='ab cd'+(c.end?' end':'');d.id='cd'+i;

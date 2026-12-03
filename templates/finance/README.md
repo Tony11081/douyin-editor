@@ -12,4 +12,6 @@
 4. 推到本仓库，用提交 SHA 的 raw 链接。render：clips 照剪辑方案，captions none，effects 只留 drift，overlays `{url, start:0, x:0,y:0,w:1080,h:1920, layer:"front"}`；HDR 原片加 `color:{mode:"sdr",saturation:1.15,contrast:1.06}`。
 5. 成片 import 后 mux：speed 1.1（真人口播规矩）、original_volume 1、BGM。
 
-示例：examples/08（爆品素材包 · 招店铺合作，2026-12-03）。
+示例：examples/08（爆品素材包 · 招店铺合作，2026-12-03，被抖音以「引流到第三方」限流）；examples/09（同素材重剪的故事版：cfg 里 url 留空不放网址，不放私信/合作号召）。
+
+**抖音限流教训（2026-12-03）**：画面上的网址、「私信我」「来找我们合作」这类号召会被判引流到第三方。业务介绍类口播默认 url:"" ，只讲现状和故事。
