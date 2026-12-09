@@ -1,0 +1,121 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- KP.034 精选商品 Featured listings：店铺首页最多精选 4 个、Shop Manager › Listings 点星标、显示在店铺公告上方、只能精选在售商品、选超过 4 个进队列（前面的撤下后面的显示）、侧栏 Featured listings › Manage 拖动排序、改动立即生效（54 镂空大字 + 横移长镜头）。依据：help.etsy.com/hc/en-us/articles/115015663247 How to Customize Your Shop's Appearance -->
+<link rel="stylesheet" href="kit.css">
+<style>
+#ko{position:absolute;inset:0;z-index:8}
+#rail{position:absolute;left:0;top:0;width:3240px;height:1920px}
+.pn{position:absolute;top:0;width:1080px;height:1920px}
+.pn .lb{position:absolute;left:0;width:1080px;text-align:center;top:470px;font-family:'Noto Sans CJK SC';font-size:32px;letter-spacing:6px;color:#FFB547;font-weight:700;text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.8)}
+.pn .tt{position:absolute;left:0;width:1080px;text-align:center;top:530px;font-family:'Noto Sans CJK SC';font-size:66px;font-weight:900;letter-spacing:-1px;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.pn .nt{position:absolute;left:0;width:1080px;text-align:center;top:1250px;font-family:'Noto Sans CJK SC';font-size:38px;font-weight:500;opacity:1;text-shadow:0 2px 12px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.8)}
+#world .pn .tt{text-shadow:0 4px 24px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.6)}
+.cards{position:absolute;left:140px;width:800px}
+.cd{position:absolute;left:0;width:800px;height:140px;border-radius:26px;border:2px solid rgba(255,255,255,.45);background:rgba(0,0,0,.42);display:flex;align-items:center;gap:34px;padding:0 40px;box-sizing:border-box}
+.cd b{font-family:'Inter Display','Noto Sans CJK SC';font-size:72px;font-weight:800;color:#FFB547;min-width:220px;text-align:center}
+.cd span{font-family:'Noto Sans CJK SC';font-size:44px;font-weight:700;color:#fff;white-space:nowrap}
+.cd.sum{border-color:#FFB547;background:rgba(40,24,4,.55)}
+.st{position:absolute;left:190px;width:700px;height:96px;border-radius:20px;border:2px solid rgba(255,255,255,.4);background:rgba(0,0,0,.42);display:flex;align-items:center;padding:0 36px;box-sizing:border-box;font-family:Inter,'Noto Sans CJK SC';font-size:40px;font-weight:700;color:#fff}
+.st i{font-style:normal;font-family:'Inter Display';color:#FFB547;font-size:34px;margin-right:24px;opacity:.9}
+.st.on{border-color:#FFB547}
+.sw{position:absolute;right:30px;top:23px;width:92px;height:50px;border-radius:25px;background:rgba(255,255,255,.25)}
+.sw u{position:absolute;left:5px;top:5px;width:40px;height:40px;border-radius:50%;background:#fff}
+.nt.q{font-family:Georgia,'Noto Serif CJK SC',serif;font-style:italic;font-size:34px;color:#FFD9A0;top:1250px}
+#badge{position:absolute;left:390px;top:440px;width:300px;height:300px;border-radius:50%;background:#7B4CE0;display:flex;align-items:center;justify-content:center;box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 0 0 10px rgba(255,255,255,.18)}
+.chips{position:absolute;left:0;width:1080px;display:flex;justify-content:center;gap:24px}
+.chips .m{min-width:140px;padding:0 30px;height:110px;border-radius:24px;border:2px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-family:'Noto Sans CJK SC';font-size:40px;font-weight:700;background:rgba(0,0,0,.35)}
+</style></head>
+<body style="--ph1:#4a3a2c;--ph2:#141008">
+<div id="ph"><div>（实拍素材层）</div></div>
+<div id="grade"></div>
+<div id="tag"><i id="dot"></i>ETSY 知识点 · 店铺主页</div>
+<div id="brand"><span data-ep="brand"></span><span class="url" data-ep="url"></span></div>
+<svg id="ko" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs><mask id="kom"><rect width="1080" height="1920" fill="#fff"/><text id="kot" x="540" y="1230" text-anchor="middle" font-family="Inter Display" font-weight="900" font-size="900" letter-spacing="0" fill="#000">4</text></mask></defs>
+  <rect id="kor" width="1080" height="1920" fill="#0a0a0a" mask="url(#kom)"/>
+  <text id="kol" x="540" y="520" text-anchor="middle" font-family="Noto Sans CJK SC" font-weight="700" font-size="46" letter-spacing="8" fill="#fff">店铺首页的精选位</text>
+  <text id="kol2" x="540" y="1350" text-anchor="middle" font-family="Noto Sans CJK SC" font-weight="900" font-size="64" letter-spacing="4" fill="#fff">只有 <tspan fill="#FFB547">4</tspan> 个</text>
+</svg>
+<div id="world">
+  <div id="rail">
+    <div class="pn" style="left:0"><div class="lb">01 · 怎么设</div><div class="tt">点星星，设成精选</div>
+      <div class="cards" style="top:730px">
+        <div class="cd" style="top:0"><b>★</b><span>点商品上的星标</span></div>
+        <div class="cd sum" style="top:180px"><b>4</b><span>首页最多精选 4 个</span></div>
+      </div>
+      <div class="nt" data-d="1.9">Shop Manager › <span class="amb">Listings</span> › ★</div></div>
+    <div class="pn" style="left:1080px"><div class="lb">02 · 显示在哪</div><div class="tt">排在店铺公告上面</div>
+      <div class="cards" style="top:730px">
+        <div class="cd" style="top:0"><b>↑</b><span>店铺公告上方一排</span></div>
+        <div class="cd sum" style="top:180px"><b>在售</b><span>只能选在售商品</span></div>
+      </div>
+      <div class="nt q" data-d="2.8">“You can only feature active listings.”</div></div>
+    <div class="pn" style="left:2160px"><div class="lb">03 · 选多了会怎样</div><div class="tt">超过 4 个就排队</div>
+      <div class="cards" style="top:730px">
+        <div class="cd" style="top:0"><b>5+</b><span>多选的进队列</span></div>
+        <div class="cd sum" style="top:180px"><b>↻</b><span>前面撤下，后面补上</span></div>
+      </div>
+      <div class="nt" data-d="2.8">队列里的按顺序<span class="amb">等着补位</span></div></div>
+  </div>
+  <div class="abs zh sh" id="r1" style="left:0;width:1080px;text-align:center;top:640px;font-size:76px;font-weight:900">拖动排序，<span class="amb">马上生效</span></div>
+  <div class="chips" id="mo" style="top:860px"><div class="m">Featured listings › Manage</div><div class="m" style="border-color:#FFB547">拖动排序</div></div>
+  <div class="abs zh sh" id="r1b" style="left:0;width:1080px;text-align:center;top:1060px;font-size:56px;font-weight:700">改完<span class="amb">立刻在店铺里生效</span></div>
+  <div class="abs zh" id="q4" style="left:0;width:1080px;text-align:center;top:1180px;font-size:34px;font-weight:500;opacity:.9;text-shadow:0 2px 12px rgba(0,0,0,.95)">Listings › 侧栏「Listing status」› Featured listings</div>
+  <div id="badge"><svg width="200" height="200" viewBox="-50 -50 100 100"><path d="M0 -36 L10.6 -14.6 L34.2 -11.1 L17.1 5.6 L21.2 29.1 L0 18 L-21.2 29.1 L-17.1 5.6 L-34.2 -11.1 L-10.6 -14.6 Z" fill="none" stroke="#fff" stroke-width="5.5" stroke-linejoin="round"/></svg></div>
+  <div class="abs zh" id="op" style="left:0;width:1080px;text-align:center;top:770px;font-size:34px;font-weight:700;letter-spacing:6px;color:#FFB547;text-shadow:0 2px 12px rgba(0,0,0,.8)">我们的看法</div>
+  <div class="abs zh sh" id="t1" style="left:0;width:1080px;text-align:center;top:840px;font-size:88px;font-weight:900;letter-spacing:-2px" data-split>4 个位置<span class="amb">别空着</span>，</div>
+  <div class="abs zh sh" id="t2" style="left:0;width:1080px;text-align:center;top:965px;font-size:88px;font-weight:900;letter-spacing:-2px" data-split>放最能代表店的款</div>
+  <div class="abs zh sh" id="cal" style="left:0;width:1080px;text-align:center;top:1110px;font-family:Inter,'Noto Sans CJK SC';font-size:38px;font-weight:600;text-shadow:0 2px 12px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.8)">再多勾几个，排进队列当替补</div>
+  <div class="abs zh sh" id="t3" style="left:0;width:1080px;text-align:center;top:760px;font-size:96px;font-weight:900;letter-spacing:-2px" data-split>首页 4 个格，</div>
+  <div class="abs zh sh" id="t4" style="left:0;width:1080px;text-align:center;top:885px;font-size:96px;font-weight:900;letter-spacing:-2px" data-split><span class="amb">替补也要排好。</span></div>
+  <div class="abs zh" id="end" style="text-shadow:0 2px 10px rgba(0,0,0,.85);left:0;width:1080px;text-align:center;top:1040px;font-size:30px;font-weight:500;letter-spacing:3px;opacity:.9">每天一个 Etsy 知识点<br><span style="font-family:Inter,'Noto Sans CJK SC';font-size:22px;letter-spacing:1px;opacity:.6">店铺诊断 · <span data-ep="url"></span></span></div>
+  <div class="abs zh" id="fol" style="left:420px;top:1160px;width:240px;height:90px;border-radius:50px;background:#FFB547;color:#1b1206;font-size:40px;font-weight:700;display:flex;align-items:center;justify-content:center">关注</div>
+</div>
+<div id="grain"></div>
+<div id="sub"><span id="subt"></span></div>
+<div id="flash"></div>
+<script src="../cinema/core.js"></script>
+<script src="kit.js"></script>
+<script>
+window.EP=window.EP||{brand:'Etsy-Tony',url:'openaigrowth.com'};
+// 每句配音开始秒数（S）和总长；画面各段按这几个点排
+const S=[0.3, 3.627, 7.293, 12.918, 18.258, 22.208, 28.089],DUR=32.02;
+window.TL=window.TL||{dur:DUR,cuts:[],subs:[[0.3, 3.33, ["店铺首页的精选位", "只有4个"]], [3.63, 6.99, ["在商品列表里点商品上的星星", "就能设成精选"]], [7.29, 12.62, ["精选商品排在店铺公告上面", "而且只能选在售的商品"]], [12.92, 17.96, ["选超过4个，多的会排队", "前面的撤下了，后面的自动补上"]], [18.26, 21.91, ["在「精选商品」里拖动排序", "改完马上生效"]], [22.21, 27.79, ["我们的看法：", "4个位置别空着，放最能代表店的款", "再多勾几个当替补"]], [28.09, 32.02, ["首页4个格，替补也要排好", "关注我", "每天一个Etsy知识点"]]]};
+window.IDS=['rail','r1','r1b','mo','q4','badge','op','t1','t2','cal','t3','t4','end','fol'];
+// 横移轨道：三个面板对应第 2、3、4 句
+const STOP=[[S[1]-.1,S[2]-.3],[S[2]-.1,S[3]-.3],[S[3]-.1,S[4]-.3]];
+function railX(t){let x=0;for(let i=1;i<STOP.length;i++){const k=E.io(P(t,STOP[i-1][1],STOP[i][0]-STOP[i-1][1]));x=L(x,-1080*i,k);}return x;}
+const up=(e,k,dy=20)=>{e.style.opacity=E.oc(k);e.style.transform=`translateY(${L(dy,0,E.oq(k))}px)`;};
+const slide=(c,kk)=>{c.style.opacity=E.oc(kk);c.style.transform=`translateX(${L(-140,0,E.oq(kk))}px) scale(${L(1.08,1,E.oc(kk))})`;};
+window.SEG=function(t){
+  // 开场：镂空大字 4，实拍从字里透出来，最后镜头冲进字里
+  const h=S[1];const ko=$('ko');if(t<h+.1){ko.style.display='block';const k=E.oq(P(t,.1,1.0));const fly=E.io(P(t,h-.9,.9));const s=L(.82,1,k)*L(1,14,fly);
+    $('kot').setAttribute('transform',`translate(540 920) scale(${s.toFixed(4)}) translate(-540 -920)`);$('kot').setAttribute('opacity',1);
+    $('kor').setAttribute('opacity',(1-E.io(P(t,h-.5,.5))).toFixed(3));$('kol').setAttribute('opacity',(E.oc(P(t,.4,.5))*(1-fly)).toFixed(3));$('kol2').setAttribute('opacity',(E.oc(P(t,.8,.5))*(1-fly)).toFixed(3));}else ko.style.display='none';
+  const rEnd=S[4]-.1;
+  if(vis(t,h-.2,rEnd+.3)){show('rail');const x=railX(t);const v=Math.abs(railX(t+1/30)-x)*30;
+    T('rail',{x,op:E.oc(P(t,h-.2,.4))*(1-E.io(P(t,rEnd-.2,.4))),bl:Math.min(16,v/180)});
+    document.querySelectorAll('.pn').forEach((pn,i)=>{const lt=t-STOP[i][0];
+      [['.lb',-.25],['.tt',0]].forEach(([s,d])=>{const e=pn.querySelector(s);if(e)up(e,P(lt,d,.5));});
+      pn.querySelectorAll('.nt').forEach(e=>up(e,P(lt,parseFloat(e.dataset.d),.5)));
+      // 卡片跟着配音依次拍进来
+      pn.querySelectorAll('.cd').forEach((c,j)=>slide(c,P(lt,(i==0?[.35,1.0]:[.5,1.4])[j],.45)));
+      pn.querySelectorAll('.st').forEach((c,j)=>slide(c,P(lt,.3+j*.45,.4)));});
+  }
+  // 拖动排序、马上生效
+  const a5=S[4]-.2,b5=S[5]-.2;
+  if(vis(t,a5,b5+.1)){show('r1','r1b','mo','q4');const lt=t-a5;fadeIn('r1',lt,.1,.45,20,12);
+    document.querySelectorAll('#mo .m').forEach((m,i)=>up(m,P(lt,[.7,1.4][i],.4),30));
+    fadeIn('r1b',lt,1.5,.45,16,10);fadeIn('q4',lt,2.1,.5,14,8);fadeAway(['r1','r1b','mo','q4'],lt,(b5-a5)-.3,.3);}
+  // 我们的看法
+  const a6=S[5]-.2,b6=S[6]-.2;
+  if(vis(t,a6,b6+.1)){show('badge','op','t1','t2','cal');const lt=t-a6;const kb=P(lt,.1,.35);const land=E.oc(kb);
+    T('badge',{s:L(2.2,1,land)*(kb>=1?1+.04*Math.exp(-(lt-.45)*7)*Math.sin((lt-.45)*26):1),r:L(-40,0,land)+2*Math.sin(t),op:kb>0?1:0});
+    fadeIn('op',lt,.3,.4,10,6);chars('t1',lt,1.0,.06,.6,30,22);chars('t2',lt,2.8,.06,.6,30,22);fadeIn('cal',lt,4.0,.5,14,8);fadeAway(['badge','op','t1','t2','cal'],lt,(b6-a6)-.3,.3);}
+  // 结尾：观点回扣 + 一行小字
+  if(vis(t,b6,DUR+.2)){show('t3','t4','end','fol');const lt=t-b6;chars('t3',lt,.15,.06,.6,30,22);chars('t4',lt,.8,.06,.6,30,22);
+    fadeIn('end',lt,2.3,.6,10,6);const kf=P(lt,2.7,.5);T('fol',{s:L(.7,1,E.ob(kf)),op:E.oc(kf)});}
+};
+kitBoot();
+</script>
+</body></html>
