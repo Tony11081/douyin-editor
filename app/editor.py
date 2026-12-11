@@ -3,11 +3,13 @@ from __future__ import annotations
 
 import html
 import json
+import logging
 import math
 import os
 import re
 import shutil
 import subprocess
+import tempfile
 import uuid
 from dataclasses import dataclass
 from pathlib import Path
@@ -299,10 +301,51 @@ def _to_simplified(text: str) -> str:
     return _cc.convert(text) if _cc else text
 
 
+def _gemini_transcript(path: Path, language: str) -> dict[str, Any]:
+    args = ["/usr/local/bin/gtranscribe", str(path), "--json", "--vocab", "/opt/gtranscribe/vocab.txt"]
+    if language:
+        args.extend(["--lang", {"zh": "zh-CN", "en": "en-US"}.get(language, language)])
+    result = json.loads(subprocess.run(args, check=True, capture_output=True, timeout=14400).stdout)
+    words = [{"i": i, "s": round(w["start"], 2), "e": round(w["end"], 2),
+              "w": _to_simplified(w["w"].strip())} for i, w in enumerate(result["words"])]
+    segments = []
+    offset = 0
+    for segment in result["segments"]:
+        first = offset
+        while offset < len(words) and result["words"][offset]["end"] <= segment["end"]:
+            offset += 1
+        if first == offset:
+            raise ValueError("segment has no aligned words")
+        segments.append({"s": round(segment["start"], 2), "e": round(segment["end"], 2),
+                         "text": _to_simplified(segment["text"].strip()), "w0": first, "w1": offset - 1})
+    if offset != len(words) or (result["text"].strip() and not words):
+        raise ValueError("incomplete word alignment")
+    return {"language": language or result["language"], "segments": segments, "words": words}
+
+
 def transcribe(video_id: str, language: str = "zh") -> dict[str, Any]:
-    global _model
     d = video_dir(video_id)
     meta = load_meta(video_id)
+    data = None
+    if os.environ.get("DOUYIN_TRANSCRIBE_ENGINE") == "gemini-transcribe-1":
+        try:
+            data = _gemini_transcript(d / meta["source"], language)
+        except (OSError, subprocess.SubprocessError, ValueError, TypeError, KeyError, AttributeError) as exc:
+            logging.getLogger(__name__).warning("Gemini transcription failed (%s), using Whisper", type(exc).__name__)
+    if data is None:
+        data = _whisper_transcript(d, meta, language)
+    with tempfile.NamedTemporaryFile(dir=d, delete=False) as stream:
+        tmp = Path(stream.name)
+    try:
+        tmp.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        tmp.replace(d / "transcript.json")
+    finally:
+        tmp.unlink(missing_ok=True)
+    return data
+
+
+def _whisper_transcript(d: Path, meta: dict[str, Any], language: str) -> dict[str, Any]:
+    global _model
     # 直接用 ffmpeg 解码成 16kHz 单声道 float32 数组交给 Whisper，
     # 不经过 PyAV（新版 PyAV 和 faster-whisper 的 decode_audio 不兼容）
     import numpy as np
@@ -329,9 +372,7 @@ def transcribe(video_id: str, language: str = "zh") -> dict[str, Any]:
                 words.append({"i": len(words), "s": round(w.start, 2), "e": round(w.end, 2), "w": t})
         segments.append({"s": round(sg.start, 2), "e": round(sg.end, 2),
                          "text": _to_simplified(sg.text.strip()), "w0": first, "w1": len(words) - 1})
-    data = {"language": language, "segments": segments, "words": words}
-    (d / "transcript.json").write_text(json.dumps(data, ensure_ascii=False))
-    return data
+    return {"language": language, "segments": segments, "words": words}
 
 
 def whisper_file(path: Path, language: str = "zh") -> str:

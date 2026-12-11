@@ -175,7 +175,7 @@ def list_videos() -> list[dict]:
 
 @mcp.tool()
 def transcribe(video_id: str, language: str = "zh") -> dict:
-    """语音转文字（Whisper），得到逐句和逐字时间戳，用来精确决定剪辑点。返回 job_id。"""
+    """语音转文字，得到逐句和逐字时间戳，用来精确决定剪辑点。返回 job_id。"""
     editor.video_dir(video_id)
     return {"job_id": _submit("transcribe", editor.transcribe, video_id, language)}
 
