@@ -1,0 +1,124 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- KP.038 下载商品信息 CSV：Shop Manager › Settings › Options › Download Data › Download CSV（原文只写电脑端）、包含在售商品的 9 项信息（标题、描述、价格、币种、数量、标签、材质、图片链接、SKU（加过才有））、Excel / Numbers / 谷歌表格都能打开、原文没写能传回 Etsy（54 镂空大字 + 横移长镜头）。依据：help.etsy.com/hc/en-us/articles/360000343508 How to Download Your Listing Information -->
+<link rel="stylesheet" href="kit.css">
+<style>
+#ko{position:absolute;inset:0;z-index:8}
+#rail{position:absolute;left:0;top:0;width:3240px;height:1920px}
+.pn{position:absolute;top:0;width:1080px;height:1920px}
+.pn .lb{position:absolute;left:0;width:1080px;text-align:center;top:470px;font-family:'Noto Sans CJK SC';font-size:32px;letter-spacing:6px;color:#FFB547;font-weight:700;text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.8)}
+.pn .tt{position:absolute;left:0;width:1080px;text-align:center;top:530px;font-family:'Noto Sans CJK SC';font-size:66px;font-weight:900;letter-spacing:-1px;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.pn .nt{position:absolute;left:0;width:1080px;text-align:center;top:1250px;font-family:'Noto Sans CJK SC';font-size:38px;font-weight:500;opacity:1;text-shadow:0 2px 12px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.8)}
+#world .pn .tt{text-shadow:0 4px 24px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.6)}
+.cards{position:absolute;left:140px;width:800px}
+.cd{position:absolute;left:0;width:800px;height:140px;border-radius:26px;border:2px solid rgba(255,255,255,.45);background:rgba(0,0,0,.42);display:flex;align-items:center;gap:34px;padding:0 40px;box-sizing:border-box}
+.cd b{font-family:'Inter Display','Noto Sans CJK SC';font-size:72px;font-weight:800;color:#FFB547;min-width:220px;text-align:center}
+.cd span{font-family:'Noto Sans CJK SC';font-size:44px;font-weight:700;color:#fff;white-space:nowrap}
+.cd.sum{border-color:#FFB547;background:rgba(40,24,4,.55)}
+.st{position:absolute;left:190px;width:700px;height:96px;border-radius:20px;border:2px solid rgba(255,255,255,.4);background:rgba(0,0,0,.42);display:flex;align-items:center;padding:0 36px;box-sizing:border-box;font-family:Inter,'Noto Sans CJK SC';font-size:40px;font-weight:700;color:#fff}
+.st i{font-style:normal;font-family:'Inter Display';color:#FFB547;font-size:34px;margin-right:24px;opacity:.9}
+.st.on{border-color:#FFB547}
+.sw{position:absolute;right:30px;top:23px;width:92px;height:50px;border-radius:25px;background:rgba(255,255,255,.25)}
+.sw u{position:absolute;left:5px;top:5px;width:40px;height:40px;border-radius:50%;background:#fff}
+.nt.q{font-family:Georgia,'Noto Serif CJK SC',serif;font-style:italic;font-size:34px;color:#FFD9A0;top:1250px}
+#badge{position:absolute;left:390px;top:440px;width:300px;height:300px;border-radius:50%;background:#7B4CE0;display:flex;align-items:center;justify-content:center;box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 0 0 10px rgba(255,255,255,.18)}
+.chips{position:absolute;left:0;width:1080px;display:flex;justify-content:center;gap:24px}
+.chips .m{min-width:140px;padding:0 30px;height:110px;border-radius:24px;border:2px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-family:'Noto Sans CJK SC';font-size:40px;font-weight:700;background:rgba(0,0,0,.35)}
+</style></head>
+<body style="--ph1:#4a3a2c;--ph2:#141008">
+<div id="ph"><div>（实拍素材层）</div></div>
+<div id="grade"></div>
+<div id="tag"><i id="dot"></i>ETSY 知识点 · 商品管理</div>
+<div id="brand"><span data-ep="brand"></span><span class="url" data-ep="url"></span></div>
+<svg id="ko" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs><mask id="kom"><rect width="1080" height="1920" fill="#fff"/><text id="kot" x="540" y="1230" text-anchor="middle" font-family="Inter Display" font-weight="900" font-size="900" letter-spacing="0" fill="#000">9</text></mask></defs>
+  <rect id="kor" width="1080" height="1920" fill="#0a0a0a" mask="url(#kom)"/>
+  <text id="kol" x="540" y="520" text-anchor="middle" font-family="Noto Sans CJK SC" font-weight="700" font-size="46" letter-spacing="8" fill="#fff">在售商品的 9 项信息</text>
+  <text id="kol2" x="540" y="1350" text-anchor="middle" font-family="Noto Sans CJK SC" font-weight="900" font-size="64" letter-spacing="4" fill="#fff">一键导成<tspan fill="#FFB547">一张表</tspan></text>
+</svg>
+<div id="world">
+  <div id="rail">
+    <div class="pn" style="left:0"><div class="lb">01 · 在哪下载</div><div class="tt">设置 › 选项 › 下载数据</div>
+      <div class="cards" style="top:730px">
+        <div class="cd" style="top:0"><b>⚙</b><span>Settings › Options</span></div>
+        <div class="cd sum" style="top:180px"><b>CSV</b><span>Download CSV</span></div>
+      </div>
+      <div class="nt" data-d="1.9">原文只写了<span class="amb">电脑端</span>步骤</div></div>
+    <div class="pn" style="left:1080px"><div class="lb">02 · 表里有什么</div><div class="tt">前 7 项</div>
+      <div class="st" style="top:640px;height:82px;font-size:36px"><i>01</i>标题 Title</div>
+      <div class="st" style="top:738px;height:82px;font-size:36px"><i>02</i>描述 Description</div>
+      <div class="st" style="top:836px;height:82px;font-size:36px"><i>03</i>价格 Price</div>
+      <div class="st" style="top:934px;height:82px;font-size:36px"><i>04</i>币种 Currency code</div>
+      <div class="st" style="top:1032px;height:82px;font-size:36px"><i>05</i>数量 Quantity</div>
+      <div class="st" style="top:1130px;height:82px;font-size:36px"><i>06</i>标签 Tags</div>
+      <div class="st" style="top:1228px;height:82px;font-size:36px"><i>07</i>材质 Materials</div>
+    </div>
+    <div class="pn" style="left:2160px"><div class="lb">03 · 还有</div><div class="tt">一共 9 项</div>
+      <div class="cards" style="top:730px">
+        <div class="cd" style="top:0"><b>08</b><span>图片链接 Image URLs</span></div>
+        <div class="cd sum" style="top:180px"><b>09</b><span>SKU（加过才有）</span></div>
+      </div>
+      <div class="nt" data-d="1.5">SKU <span class="amb">加过才会导出</span></div></div>
+  </div>
+  <div class="abs zh sh" id="r1" style="left:0;width:1080px;text-align:center;top:640px;font-size:76px;font-weight:900">导出的是<span class="amb">在售商品</span></div>
+  <div class="chips" id="mo" style="top:860px"><div class="m">Excel</div><div class="m">Numbers</div><div class="m" style="border-color:#FFB547">谷歌表格</div></div>
+  <div class="abs zh sh" id="r1b" style="left:0;width:1080px;text-align:center;top:1060px;font-size:56px;font-weight:700">常用表格软件<span class="amb">都能打开</span></div>
+  <div class="abs zh" id="q4" style="left:0;width:1080px;text-align:center;top:1180px;font-family:Georgia,'Noto Serif CJK SC',serif;font-style:italic;font-size:34px;color:#FFD9A0;text-shadow:0 2px 12px rgba(0,0,0,.95)">“…information for your active listings”</div>
+  <div id="badge"><svg width="200" height="200" viewBox="-50 -50 100 100"><rect x="-32" y="-30" width="64" height="60" rx="6" fill="none" stroke="#fff" stroke-width="5.5"/><path d="M-32 -12 H32 M-32 6 H32 M-10 -30 V30" stroke="#fff" stroke-width="5" fill="none"/><path d="M8 18 L16 25 L30 10" stroke="#FFB547" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="abs zh" id="op" style="left:0;width:1080px;text-align:center;top:770px;font-size:34px;font-weight:700;letter-spacing:6px;color:#FFB547;text-shadow:0 2px 12px rgba(0,0,0,.8)">我们的看法</div>
+  <div class="abs zh sh" id="t1" style="left:0;width:1080px;text-align:center;top:840px;font-size:76px;font-weight:900;letter-spacing:-2px" data-split>官方没说能<span class="amb">传回 Etsy</span></div>
+  <div class="abs zh sh" id="t2" style="left:0;width:1080px;text-align:center;top:965px;font-size:88px;font-weight:900;letter-spacing:-2px" data-split>就当<span class="amb">店铺体检表</span></div>
+  <div class="abs zh sh" id="cal" style="left:0;width:1080px;text-align:center;top:1110px;font-family:Inter,'Noto Sans CJK SC';font-size:38px;font-weight:600;text-shadow:0 2px 12px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.8)">每月导一份，对着查标签和价格</div>
+  <div class="abs zh sh" id="t3" style="left:0;width:1080px;text-align:center;top:760px;font-size:96px;font-weight:900;letter-spacing:-2px" data-split>每月一张表，</div>
+  <div class="abs zh sh" id="t4" style="left:0;width:1080px;text-align:center;top:885px;font-size:88px;font-weight:900;letter-spacing:-2px" data-split><span class="amb">卖什么一眼看清。</span></div>
+  <div class="abs zh" id="end" style="text-shadow:0 2px 10px rgba(0,0,0,.85);left:0;width:1080px;text-align:center;top:1040px;font-size:30px;font-weight:500;letter-spacing:3px;opacity:.9">每天一个 Etsy 知识点<br><span style="font-family:Inter,'Noto Sans CJK SC';font-size:22px;letter-spacing:1px;opacity:.6">店铺诊断 · <span data-ep="url"></span></span></div>
+  <div class="abs zh" id="fol" style="left:420px;top:1160px;width:240px;height:90px;border-radius:50px;background:#FFB547;color:#1b1206;font-size:40px;font-weight:700;display:flex;align-items:center;justify-content:center">关注</div>
+</div>
+<div id="grain"></div>
+<div id="sub"><span id="subt"></span></div>
+<div id="flash"></div>
+<script src="../cinema/core.js"></script>
+<script src="kit.js"></script>
+<script>
+window.EP=window.EP||{brand:'Etsy-Tony',url:'openaigrowth.com'};
+// 每句配音开始秒数（S）和总长；画面各段按这几个点排
+const S=[0.3, 3.283, 9.506, 14.158, 17.331, 21.288, 27.407],DUR=31.67;
+window.TL=window.TL||{dur:DUR,cuts:[],subs:[[0.3, 2.98, ["在售商品9项信息", "一键导成一张表"]], [3.28, 9.21, ["电脑上进店铺后台", "设置、选项、下载数据，点下载CSV"]], [9.51, 13.86, ["标题描述、价格币种", "数量标签和材质，都在表里"]], [14.16, 17.03, ["还有图片链接", "加过SKU的也会一起导出"]], [17.33, 20.99, ["导出的是在售商品", "Excel、谷歌表格都能打开"]], [21.29, 27.11, ["我们的看法：", "官方没说它能传回Etsy，就当体检表", "每月导一份，查标签和价格"]], [27.41, 31.67, ["每月一张表，店里卖什么一眼看清", "关注我", "每天一个Etsy知识点"]]]};
+window.IDS=['rail','r1','r1b','mo','q4','badge','op','t1','t2','cal','t3','t4','end','fol'];
+// 横移轨道：三个面板对应第 2、3、4 句
+const STOP=[[S[1]-.1,S[2]-.3],[S[2]-.1,S[3]-.3],[S[3]-.1,S[4]-.3]];
+function railX(t){let x=0;for(let i=1;i<STOP.length;i++){const k=E.io(P(t,STOP[i-1][1],STOP[i][0]-STOP[i-1][1]));x=L(x,-1080*i,k);}return x;}
+const up=(e,k,dy=20)=>{e.style.opacity=E.oc(k);e.style.transform=`translateY(${L(dy,0,E.oq(k))}px)`;};
+const slide=(c,kk)=>{c.style.opacity=E.oc(kk);c.style.transform=`translateX(${L(-140,0,E.oq(kk))}px) scale(${L(1.08,1,E.oc(kk))})`;};
+window.SEG=function(t){
+  // 开场：镂空大字 9，实拍从字里透出来，最后镜头冲进字里
+  const h=S[1];const ko=$('ko');if(t<h+.1){ko.style.display='block';const k=E.oq(P(t,.1,1.0));const fly=E.io(P(t,h-.9,.9));const s=L(.82,1,k)*L(1,14,fly);
+    $('kot').setAttribute('transform',`translate(540 920) scale(${s.toFixed(4)}) translate(-540 -920)`);$('kot').setAttribute('opacity',1);
+    $('kor').setAttribute('opacity',(1-E.io(P(t,h-.5,.5))).toFixed(3));$('kol').setAttribute('opacity',(E.oc(P(t,.4,.5))*(1-fly)).toFixed(3));$('kol2').setAttribute('opacity',(E.oc(P(t,.8,.5))*(1-fly)).toFixed(3));}else ko.style.display='none';
+  const rEnd=S[4]-.1;
+  if(vis(t,h-.2,rEnd+.3)){show('rail');const x=railX(t);const v=Math.abs(railX(t+1/30)-x)*30;
+    T('rail',{x,op:E.oc(P(t,h-.2,.4))*(1-E.io(P(t,rEnd-.2,.4))),bl:Math.min(16,v/180)});
+    document.querySelectorAll('.pn').forEach((pn,i)=>{const lt=t-STOP[i][0];
+      [['.lb',-.25],['.tt',0]].forEach(([s,d])=>{const e=pn.querySelector(s);if(e)up(e,P(lt,d,.5));});
+      pn.querySelectorAll('.nt').forEach(e=>up(e,P(lt,parseFloat(e.dataset.d),.5)));
+      // 卡片跟着配音依次拍进来
+      pn.querySelectorAll('.cd').forEach((c,j)=>slide(c,P(lt,(i==0?[.35,1.0]:[.5,1.4])[j],.45)));
+      pn.querySelectorAll('.st').forEach((c,j)=>slide(c,P(lt,.3+j*.45,.4)));});
+  }
+  // 在售商品、表格软件都能打开
+  const a5=S[4]-.2,b5=S[5]-.2;
+  if(vis(t,a5,b5+.1)){show('r1','r1b','mo','q4');const lt=t-a5;fadeIn('r1',lt,.1,.45,20,12);
+    document.querySelectorAll('#mo .m').forEach((m,i)=>up(m,P(lt,[.7,1.4][i],.4),30));
+    fadeIn('r1b',lt,1.5,.45,16,10);fadeIn('q4',lt,2.1,.5,14,8);fadeAway(['r1','r1b','mo','q4'],lt,(b5-a5)-.3,.3);}
+  // 我们的看法
+  const a6=S[5]-.2,b6=S[6]-.2;
+  if(vis(t,a6,b6+.1)){show('badge','op','t1','t2','cal');const lt=t-a6;const kb=P(lt,.1,.35);const land=E.oc(kb);
+    T('badge',{s:L(2.2,1,land)*(kb>=1?1+.04*Math.exp(-(lt-.45)*7)*Math.sin((lt-.45)*26):1),r:L(-40,0,land)+2*Math.sin(t),op:kb>0?1:0});
+    fadeIn('op',lt,.3,.4,10,6);chars('t1',lt,1.0,.06,.6,30,22);chars('t2',lt,2.8,.06,.6,30,22);fadeIn('cal',lt,4.0,.5,14,8);fadeAway(['badge','op','t1','t2','cal'],lt,(b6-a6)-.3,.3);}
+  // 结尾：观点回扣 + 一行小字
+  if(vis(t,b6,DUR+.2)){show('t3','t4','end','fol');const lt=t-b6;chars('t3',lt,.15,.06,.6,30,22);chars('t4',lt,.8,.06,.6,30,22);
+    fadeIn('end',lt,2.3,.6,10,6);const kf=P(lt,2.7,.5);T('fol',{s:L(.7,1,E.ob(kf)),op:E.oc(kf)});}
+};
+kitBoot();
+</script>
+</body></html>
